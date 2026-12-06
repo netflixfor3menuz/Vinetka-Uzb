@@ -1111,12 +1111,14 @@ svg {
 
 .album-item {
   position: relative;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   overflow: hidden;
   padding: 0;
   border: 1.5px solid rgb(24 27 29 / 15%);
   border-radius: 16px;
-  background: var(--soft-paper);
+  background: var(--card-white);
   box-shadow: 0 12px 26px -12px rgb(18 20 22 / 24%), 0 2px 6px rgb(18 20 22 / 7%);
   cursor: pointer;
   animation: rise-in 420ms both;
@@ -1140,59 +1142,40 @@ svg {
   background: var(--soft-paper);
 }
 
-.album-cover::after {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    transparent 34%,
-    rgb(8 10 12 / 46%) 67%,
-    rgb(8 10 12 / 90%) 100%
-  );
-  content: "";
-  pointer-events: none;
-}
-
 .album-cover img {
   object-position: center 43%;
 }
 
 .album-details {
-  position: absolute;
-  z-index: 2;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  padding: 20px 16px 14px;
-  pointer-events: none;
+  padding: 10px 14px 12px;
+  background: var(--card-white);
+  border-top: 1px solid var(--line-soft);
 }
 
 .album-top-row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .album-item h3 {
   margin: 0;
-  color: #ffffff;
+  color: var(--ink);
   font-family: var(--font-sans);
-  font-size: clamp(14px, 1.15vw, 16px);
+  font-size: clamp(13px, 1.05vw, 15px);
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.25;
-  text-shadow: 0 1px 4px rgb(0 0 0 / 50%);
 }
 
 .album-price {
-  color: rgb(255 255 255 / 90%);
+  color: var(--muted);
   font-family: var(--font-sans);
-  font-size: clamp(12.5px, 1vw, 14px);
+  font-size: clamp(11.5px, 0.92vw, 13px);
   font-weight: 600;
   letter-spacing: -0.01em;
   white-space: nowrap;
-  text-shadow: 0 1px 4px rgb(0 0 0 / 50%);
 }
 
 .catalog-footer {
@@ -2550,35 +2533,26 @@ svg {
     aspect-ratio: 1.08;
   }
 
-  .album-cover::after {
-    background: linear-gradient(
-      180deg,
-      transparent 48%,
-      rgb(8 10 12 / 50%) 74%,
-      rgb(8 10 12 / 92%) 100%
-    );
-  }
-
   .album-details {
-    padding: 12px 10px 8px;
+    padding: 8px 10px 9px;
   }
 
   .album-top-row {
     align-items: flex-start;
     flex-direction: column;
-    gap: 1.5px;
+    gap: 2px;
   }
 
   .album-item h3 {
-    font-size: 12.5px;
-    line-height: 1.18;
+    font-size: 12px;
+    line-height: 1.2;
     white-space: normal;
   }
 
   .album-price {
     padding: 0;
     font-size: 11px;
-    color: rgb(255 255 255 / 86%);
+    color: var(--muted);
   }
 
   .catalog-footer {
