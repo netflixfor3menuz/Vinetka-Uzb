@@ -11,8 +11,10 @@ create table if not exists public.site_content (
   updated_at timestamptz not null default now()
 );
 
--- 2. Row Level Security (RLS) yoqish
+-- 2. Row Level Security (RLS) yoqish va rollarga ruxsat berish
 alter table public.site_content enable row level security;
+grant select on table public.site_content to anon, authenticated;
+grant insert, update, delete on table public.site_content to authenticated;
 
 -- 3. Barcha tashrif buyuruvchilarga faqat O'QISH (SELECT) ruxsati
 drop policy if exists "Public can read site_content" on public.site_content;
